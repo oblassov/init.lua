@@ -35,11 +35,12 @@ return {
 			go = { "golangci-lint", "gofmt", stop_after_first = true },
 			-- Ruff: sort imports, then format (reads ruff.toml / pyproject.toml)
 			python = { "ruff_organize_imports", "ruff_format" },
-			-- Prettier from the project's node_modules; LSP formatting when the project has none
+			-- Prettier from the project's node_modules, else the system prettier on PATH
 			javascript = { "prettier" },
 			javascriptreact = { "prettier" },
 			typescript = { "prettier" },
 			typescriptreact = { "prettier" },
+			html = { "prettier" },
 		},
 		formatters = {
 			["golangci-lint"] = {

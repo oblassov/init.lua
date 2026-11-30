@@ -23,6 +23,7 @@ A simple, fast, and modern personal Neovim configuration built with native Lua a
 - **[Node.js](https://nodejs.org/)**: Required by Mason to install the Node-based servers (`ts_ls`, `eslint`, `pyright`, `bashls`, `html`).
 - **[golangci-lint](https://golangci-lint.run/)** v2: Used by `golangci-lint-langserver` and Go formatting. Install from your system package manager (e.g. `pacman -S golangci-lint`).
 - **[ShellCheck](https://www.shellcheck.net/)**: Enables Bash diagnostics in `bashls` (e.g. `pacman -S shellcheck`).
+- **[Prettier](https://prettier.io/)**: Formats JavaScript, TypeScript and HTML when the project has no Prettier in its `node_modules` (e.g. `pacman -S prettier`). Without either, Conform falls back to LSP formatting.
 - **Nerd Font**: Optional, but recommended for clean diagnostic signs, status badges, and Lazy UI icons (`vim.g.have_nerd_font = true` in [`set.lua`](lua/config/set.lua)).
 - **Clipboard Tool**:
   - Linux Wayland: `wl-clipboard` (`wl-copy` / `wl-paste`)
@@ -74,8 +75,8 @@ Language-specific servers and formatters are configured in [`lua/config/lazy/lsp
 - **Go**: `gopls` (LSP with semantic tokens & codelenses), `golangci-lint-langserver` (detects local `.golangci.yml` or global `~/.config/golangci-lint/.golangci.yml`), and `golangci-lint fmt` (via Conform; applies the project's `.golangci.yml` formatters such as gofumpt/goimports, falls back to `gofmt`).
 - **Lua**: `lua-language-server` (`lua_ls` with Neovim API globals and `lazydev`), and `stylua` (via Conform).
 - **Markdown**: `markdown-oxide` (PKM & link completions) and `peek.nvim` for rendering.
-- **HTML & Templ**: `vscode-html-language-server` and `templ`.
-- **TypeScript / JavaScript**: `ts_ls` (with inlay hints), `eslint` (diagnostics & `:LspEslintFixAll` using the project's own ESLint), and `prettier` from the project's `node_modules` (via Conform).
+- **HTML & Templ**: `vscode-html-language-server`, `templ`, and `prettier` for HTML (via Conform, resolved as for TypeScript below).
+- **TypeScript / JavaScript**: `ts_ls` (with inlay hints), `eslint` (diagnostics & `:LspEslintFixAll` using the project's own ESLint), and `prettier` from the project's `node_modules`, else the system `prettier` on `PATH` (via Conform).
 - **Python**: `pyright` (types; picks up the project's `.venv`), `ruff` (`ruff server` diagnostics & quick fixes), and `ruff_organize_imports` + `ruff_format` (via Conform).
 - **Bash**: `bash-language-server` (`bashls`), which runs `shellcheck` diagnostics when it is on `PATH`.
 

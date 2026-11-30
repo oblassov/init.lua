@@ -68,8 +68,6 @@ return {
 		end, { desc = "Find Neovim config files" })
 
 		-- Harpoon picker integration
-		local harpoon = require("harpoon")
-
 		local conf = require("telescope.config").values
 		local function toggle_telescope(harpoon_files)
 			local file_paths = {}
@@ -90,8 +88,9 @@ return {
 				}, {})
 				:find()
 		end
+		-- Require Harpoon on use, so Telescope's startup config doesn't load it
 		vim.keymap.set("n", "<leader>ph", function()
-			toggle_telescope(harpoon:list())
+			toggle_telescope(require("harpoon"):list())
 		end, { desc = "Open Harpoon list in Telescope" })
 	end,
 }
