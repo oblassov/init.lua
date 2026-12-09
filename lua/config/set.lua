@@ -4,6 +4,16 @@ vim.g.loaded_ruby_provider = 0
 vim.g.loaded_perl_provider = 0
 vim.g.loaded_node_provider = 0
 
+-- In Ghostty, copy and paste through the terminal with OSC 52 instead of wl-copy/wl-paste.
+-- On GNOME, wl-copy and wl-paste briefly take focus from the terminal, which makes the window blink.
+if vim.env.TERM_PROGRAM == "ghostty" then
+	vim.g.clipboard = "osc52"
+end
+
+-- Always use the light background, because Ghostty uses a light theme and a zmx session
+-- can start Neovim before any terminal is attached to answer the background color query
+vim.o.background = "light"
+
 -- Disables GUI-style cursor (useful in terminal Vim to use the terminal's cursor)
 vim.opt.guicursor = ""
 

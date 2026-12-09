@@ -27,6 +27,7 @@ A simple, fast, and modern personal Neovim configuration built with native Lua a
 - **Nerd Font**: Optional, but recommended for clean diagnostic signs, status badges, and Lazy UI icons (`vim.g.have_nerd_font = true` in [`set.lua`](lua/config/set.lua)).
 - **Clipboard Tool**:
   - Linux Wayland: `wl-clipboard` (`wl-copy` / `wl-paste`)
+    In Ghostty, the config uses the terminal's OSC 52 clipboard instead, because `wl-copy` makes the window blink on GNOME.
   - Linux X11: `xclip` or `xsel`
   - macOS & Windows: Supported natively out of the box (`pbcopy` / win32 clipboard).
 
