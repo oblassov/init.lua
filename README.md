@@ -19,7 +19,6 @@ A simple, fast, and modern personal Neovim configuration built with native Lua a
 
 ### Optional Tooling
 - **[Deno](https://deno.com/)**: Required only for [peek.nvim](https://github.com/toppair/peek.nvim) (live browser markdown preview).
-- **[lazygit](https://github.com/jesseduffield/lazygit)**: Required for the floating Git terminal window (`<leader>lg`).
 - **[Node.js](https://nodejs.org/)**: Required by Mason to install the Node-based servers (`ts_ls`, `eslint`, `pyright`, `bashls`, `html`).
 - **[golangci-lint](https://golangci-lint.run/)** v2: Used by `golangci-lint-langserver` and Go formatting. Install from your system package manager (e.g. `pacman -S golangci-lint`).
 - **[ShellCheck](https://www.shellcheck.net/)**: Enables Bash diagnostics in `bashls` (e.g. `pacman -S shellcheck`).
@@ -60,8 +59,7 @@ Every plugin tracks its latest stable branch (e.g. `main`, `master`, or explicit
 | | [`rafamadriz/friendly-snippets`](https://github.com/rafamadriz/friendly-snippets) | Comprehensive collection of pre-made language snippets. |
 | | `cmp-nvim-lsp`, `cmp-buffer`, `cmp-path`, `cmp-cmdline`, `cmp_luasnip` | Specialized completion sources. |
 | **Formatting** | [`stevearc/conform.nvim`](https://github.com/stevearc/conform.nvim) | Format-on-save and on-demand formatting (`<leader>f`). |
-| **Git & Terminal** | [`tpope/vim-fugitive`](https://github.com/tpope/vim-fugitive) | Comprehensive Git client with 3-way merge conflict helpers. |
-| | [`local/termit`](lua/config/local/termit.lua) | Custom terminal manager: floating LazyGit (`<leader>lg`) and stateful split terminal (`<C-\>`). |
+| **Git** | [`tpope/vim-fugitive`](https://github.com/tpope/vim-fugitive) | Comprehensive Git client with 3-way merge conflict helpers. |
 | **Diagnostics & Tools** | [`folke/trouble.nvim`](https://github.com/folke/trouble.nvim) | Pretty diagnostics, references, quickfix, and symbols list. |
 | | [`mbbill/undotree`](https://github.com/mbbill/undotree) | Visualizes persistent undo history tree (`<leader>u`). |
 | | [`toppair/peek.nvim`](https://github.com/toppair/peek.nvim) | Live markdown preview in browser (`<leader>po` / `<leader>pc`). |
@@ -114,9 +112,7 @@ General mappings are defined in [`lua/config/remap.lua`](lua/config/remap.lua), 
 - `<leader>cn`: Search Neovim configuration files.
 - `<leader>fn`: Search installed Lazy plugins.
 
-### Termit & Git ([`termit.lua`](lua/config/lazy/termit.lua), [`fugitive.lua`](lua/config/lazy/fugitive.lua))
-- `<leader>lg`: Toggle floating LazyGit window (press `q` to exit, `<C-]>` to hide).
-- `<C-\>`: Toggle persistent side terminal split.
+### Git ([`fugitive.lua`](lua/config/lazy/fugitive.lua))
 - `<leader>gt`: Open Fugitive Git status window.
 - `<leader>gu` / `<leader>gh`: Merge conflict resolution — take LOCAL (`//2`) or REMOTE (`//3`) change.
 
