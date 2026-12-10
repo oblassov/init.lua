@@ -115,13 +115,6 @@ return {
 					-- Scroll docs while selecting autocomplete entry not while hover
 					["<C-d>"] = cmp.mapping.scroll_docs(-4),
 					["<C-f>"] = cmp.mapping.scroll_docs(4),
-					-- Generally unneeded as nvim-cmp displays completions upon ready
-					--["<C-Space>"] = cmp.mapping(
-					--	cmp.mapping.complete({
-					--		reason = cmp.ContextReason.Auto, --or *.Manual
-					--	}),
-					--	{ "i", "c" }
-					--),
 					["<C-j>"] = cmp.mapping(function(fallback)
 						if luasnip.expand_or_locally_jumpable() then
 							luasnip.expand_or_jump()
@@ -143,26 +136,6 @@ return {
 							fallback()
 						end
 					end, { "i" }),
-					-- Config for tab navigation for those who prefer that
-
-					--["<Tab>"] = cmp.mapping(function(fallback)
-					--	local col = vim.fn.col(".") - 1
-					--	if cmp.visible() then
-					--		cmp.select_next_item(cmp_select)
-					--	elseif col == 0 or vim.fn.getline("."):sub(col, col):match("%s") then
-					--		fallback()
-					--	else
-					--		cmp.complete()
-					--	end
-					--end, { "i", "s" }),
-					--
-					--["<S-Tab>"] = cmp.mapping(function(fallback)
-					--	if cmp.visible() then
-					--		cmp.select_prev_item(cmp_select)
-					--	else
-					--		fallback()
-					--	end
-					--end, { "i", "s" }),
 				}),
 			})
 
