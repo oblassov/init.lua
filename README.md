@@ -57,7 +57,7 @@ Every plugin tracks its latest stable branch (e.g. `main`, `master`, or explicit
 | **Completion & Snippets** | [`hrsh7th/nvim-cmp`](https://github.com/hrsh7th/nvim-cmp) | Extensible completion engine with border styling and custom source icons. |
 | | [`L3MON4D3/LuaSnip`](https://github.com/L3MON4D3/LuaSnip) | Powerful snippet engine with expandable jump keymaps. |
 | | [`rafamadriz/friendly-snippets`](https://github.com/rafamadriz/friendly-snippets) | Comprehensive collection of pre-made language snippets. |
-| | `cmp-nvim-lsp`, `cmp-buffer`, `cmp-path`, `cmp-cmdline`, `cmp_luasnip` | Specialized completion sources. |
+| | `cmp-nvim-lsp`, `cmp-nvim-lsp-signature-help`, `cmp-buffer`, `cmp-path`, `cmp-cmdline`, `cmp_luasnip` | Specialized completion sources. |
 | **Formatting** | [`stevearc/conform.nvim`](https://github.com/stevearc/conform.nvim) | Format-on-save and on-demand formatting (`<leader>f`). |
 | **Git** | [`tpope/vim-fugitive`](https://github.com/tpope/vim-fugitive) | Comprehensive Git client with 3-way merge conflict helpers. |
 | **Diagnostics & Tools** | [`folke/trouble.nvim`](https://github.com/folke/trouble.nvim) | Pretty diagnostics, references, quickfix, and symbols list. |
@@ -112,6 +112,19 @@ General mappings are defined in [`lua/config/remap.lua`](lua/config/remap.lua), 
 - `<leader>cn`: Search Neovim configuration files.
 - `<leader>fn`: Search installed Lazy plugins.
 
+### LSP ([`lsp.lua`](lua/config/lazy/lsp.lua))
+Set per buffer when a language server attaches.
+- `K`: Show hover documentation for the symbol under the cursor.
+- `gd` / `gD`: Go to definition (Telescope) / declaration.
+- `gI`: Go to implementation (Telescope).
+- `gr`: List references (Telescope).
+- `gs`: Show the function signature.
+- `<leader>D`: Go to type definition (Telescope).
+- `<leader>ds` / `<leader>ws`: Search document / workspace symbols (Telescope).
+- `<leader>rn`: Rename the symbol under the cursor.
+- `<leader>ca`: Code action (normal and visual mode).
+- `<leader>th`: Toggle inlay hints, when the server supports them.
+
 ### Git ([`fugitive.lua`](lua/config/lazy/fugitive.lua))
 - `<leader>gt`: Open Fugitive Git status window.
 - `<leader>gu` / `<leader>gh`: Merge conflict resolution — take LOCAL (`//2`) or REMOTE (`//3`) change.
@@ -119,7 +132,6 @@ General mappings are defined in [`lua/config/remap.lua`](lua/config/remap.lua), 
 ### Formatting & Tools
 - `<leader>f`: Format current buffer (Conform / LSP fallback).
 - `<leader>u`: Toggle Undotree visual history.
-- `<leader>th`: Toggle LSP inlay hints (buffer-local).
 - `<leader>xx` / `<leader>xX`: Toggle Trouble diagnostics (workspace / buffer).
 - `<leader>po` / `<leader>pc`: Open / close live Markdown preview in browser.
 
